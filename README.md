@@ -41,6 +41,7 @@ Currently exploring **computer networks, systems engineering, and cybersecurity*
   <a href="https://github.com/kaveesha-neth?tab=repositories">
     <img src="https://img.shields.io/badge/REPOSITORIES-161B22?style=for-the-badge&logo=github&logoColor=8B949E&labelColor=161B22" alt="Repositories" />
   </a>
+  <!--
   &nbsp;
   <a href="https://github.com/kaveesha-neth/AURA/releases/latest">
     <img src="https://img.shields.io/badge/AURA-161B22?style=for-the-badge&logo=github&logoColor=58A6FF&labelColor=161B22" alt="AURA" />
@@ -49,12 +50,14 @@ Currently exploring **computer networks, systems engineering, and cybersecurity*
   <a href="https://github.com/kaveesha-neth/music-player-dock/releases/latest">
     <img src="https://img.shields.io/badge/MUSIC_PLAYER_DOCK-161B22?style=for-the-badge&logo=github&logoColor=58A6FF&labelColor=161B22" alt="Music Player Dock" />
   </a>
+  -->
 </p>
 
 
 
 ---
 
+<!--
 ## Things I've built for my own setup
 
 These started as things I wanted to use, and they're still the ones I keep going back to and changing.
@@ -170,6 +173,8 @@ A Windows background utility I made to record daily network usage on my own comp
 A simple browser calculator with keyboard input. <sub>HTML · CSS · JavaScript</sub>
 
 ---
+
+-->
 
 ## Technical toolkit
 
