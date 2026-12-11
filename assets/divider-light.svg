@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="24" viewBox="0 0 840 24" aria-hidden="true">
+<defs>
+  <linearGradient id="rf"><stop stop-color="#8394A0" stop-opacity="0"/><stop offset=".16" stop-color="#8394A0" stop-opacity=".6"/><stop offset=".84" stop-color="#8394A0" stop-opacity=".6"/><stop offset="1" stop-color="#8394A0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="bm"><stop stop-color="#087F73" stop-opacity="0"/><stop offset=".5" stop-color="#087F73"/><stop offset="1" stop-color="#087F73" stop-opacity="0"/></linearGradient>
+  <mask id="hm"><rect width="840" height="24" fill="#fff"/><circle cx="60" cy="12" r="6.5" fill="#000"/><circle cx="240" cy="12" r="6.5" fill="#000"/><circle cx="420" cy="12" r="6.5" fill="#000"/><circle cx="600" cy="12" r="6.5" fill="#000"/><circle cx="780" cy="12" r="6.5" fill="#000"/></mask>
+  <clipPath id="cl"><rect width="840" height="24"/></clipPath>
+</defs>
+<style>
+.up{opacity:0;animation:up .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fd{opacity:0;animation:fd 1.2s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fd{to{opacity:1}}
+.br{animation:br 4.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes br{0%,100%{opacity:.5}50%{opacity:1}}
+.hl{opacity:0;transform-box:fill-box;transform-origin:center;animation:hl 4.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes hl{0%,100%{opacity:0;transform:scale(1)}50%{opacity:.3;transform:scale(2.3)}}
+.beam{animation:go 8.0s 1.2s infinite}
+@keyframes go{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}70%,100%{transform:translateX(980px)}}
+.rail{transform-box:fill-box;transform-origin:center;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.lit{opacity:0;transform-box:fill-box;transform-origin:center;animation:lit 8.0s infinite}
+@keyframes lit{0%{opacity:0;transform:scale(1);animation-timing-function:cubic-bezier(.16,1,.3,1)}3%{opacity:1;transform:scale(1.35);animation-timing-function:cubic-bezier(.45,0,.55,1)}20%,100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.up,.fd,.in{opacity:1;transform:none}.hl,.sw,.seg,.beam,.lit,.hi{display:none}.rail{transform:none}}
+</style>
+<g mask="url(#hm)">
+  <rect class="rail" x="0" y="11.5" width="840" height="1" fill="url(#rf)"/>
+  <g clip-path="url(#cl)"><rect class="beam" x="-140" y="11" width="140" height="2" rx="1" fill="url(#bm)"/></g>
+</g>
+<g class="fd" style="animation-delay:.5s"><circle cx="60" cy="12" r="2.5" fill="none" stroke="#8394A0" stroke-opacity=".9"/><circle class="lit" cx="60" cy="12" r="2.5" fill="#087F73" style="animation-delay:2.52s"/><circle cx="240" cy="12" r="2.5" fill="none" stroke="#8394A0" stroke-opacity=".9"/><circle class="lit" cx="240" cy="12" r="2.5" fill="#087F73" style="animation-delay:3.26s"/><circle cx="420" cy="12" r="3" fill="none" stroke="#8394A0" stroke-opacity=".9"/><circle class="lit" cx="420" cy="12" r="3" fill="#087F73" style="animation-delay:3.85s"/><circle cx="600" cy="12" r="2.5" fill="none" stroke="#8394A0" stroke-opacity=".9"/><circle class="lit" cx="600" cy="12" r="2.5" fill="#087F73" style="animation-delay:4.44s"/><circle cx="780" cy="12" r="2.5" fill="none" stroke="#8394A0" stroke-opacity=".9"/><circle class="lit" cx="780" cy="12" r="2.5" fill="#087F73" style="animation-delay:5.18s"/></g>
+</svg>
