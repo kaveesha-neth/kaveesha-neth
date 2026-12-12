@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="270" viewBox="0 0 780 270" role="img" aria-labelledby="title description">
+<title id="title">Contribution continuity</title>
+<desc id="description">Awaiting first authenticated GitHub data refresh. No activity data displayed.</desc>
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1B2530}.muted{fill:#57606A}</style></defs>
+<text x="390" y="22" text-anchor="middle" font-size="15" font-weight="600">Contribution continuity</text>
+<text x="390" y="132" text-anchor="middle" font-size="15" class="muted">Awaiting first data refresh</text>
+<text x="390" y="157" text-anchor="middle" font-size="11" class="muted">No contribution statistics have been loaded.</text>
+</svg>

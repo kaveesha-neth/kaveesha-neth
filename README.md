@@ -86,6 +86,17 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/protected-contribution-graph-dark.svg">
+    <img src="assets/protected-contribution-graph-light.svg" width="680" alt="Contribution calendar showing organic activity and streak freezes">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>Teal · organic contributions &nbsp;·&nbsp; Blue · streak freezes</sub>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
     <img src="assets/footer-light.svg" width="680" alt="Thanks for stopping by">
   </picture>

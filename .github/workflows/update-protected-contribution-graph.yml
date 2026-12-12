@@ -1,0 +1,62 @@
+name: Update Contribution Continuity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0 * * *'
+    - cron: '41 6 * * *'
+    - cron: '19 12 * * *'
+    - cron: '47 18 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate_protected_contribution_graph.py
+      - scripts/test_protected_contribution_graph.py
+      - .github/workflows/update-protected-contribution-graph.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-continuity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Validate generator
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s scripts -p test_protected_contribution_graph.py
+      - name: Generate contribution graph
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          CONTRIBUTION_TOKEN: ${{ secrets.CONTRIBUTION_TOKEN }}
+          STREAK_LEDGER_TOKEN: ${{ secrets.STREAK_LEDGER_TOKEN }}
+        run: python3 scripts/generate_protected_contribution_graph.py
+      - name: Publish updated assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Fail safely if main moved during generation. A later run refreshes it.
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "main changed during generation; leaving remote untouched. Rerun workflow."
+            exit 1
+          fi
+          git add assets/protected-contribution-graph-dark.svg assets/protected-contribution-graph-light.svg
+          if git diff --cached --quiet; then
+            echo "No contribution graph changes."
+            exit 0
+          fi
+          git commit -m "chore(profile): refresh contribution continuity graph"
+          # A race after the check is rejected by this ordinary fast-forward push.
+          git push origin HEAD:main
