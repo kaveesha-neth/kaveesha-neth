@@ -49,7 +49,7 @@ jobs:
             echo "main changed during generation; leaving remote untouched. Rerun workflow."
             exit 1
           fi
-          git add assets/protected-contribution-graph-dark.svg assets/protected-contribution-graph-light.svg
+          git add assets/protected-contribution-graph-dark.svg assets/protected-contribution-graph-light.svg assets/contribution-streak-dark.svg assets/contribution-streak-light.svg assets/contribution-daily-dark.svg assets/contribution-daily-light.svg
           if git diff --cached --quiet; then
             echo "No contribution graph changes."
             exit 0
