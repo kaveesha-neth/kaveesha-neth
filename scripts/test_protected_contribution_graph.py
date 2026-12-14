@@ -179,5 +179,27 @@ class SvgTests(unittest.TestCase):
             self.assertFalse(root.findall('s:g[@class="cell"]', NS))
 
 
+    def test_shared_activity_cards(self):
+        days = [graph.Day(TODAY-timedelta(days=364-i), 0) for i in range(365)]
+        days[-3:] = [graph.Day(TODAY-timedelta(days=2), 3),
+                     graph.Day(TODAY-timedelta(days=1), 1, True),
+                     graph.Day(TODAY, 2)]
+        for theme in graph.THEMES:
+            summary = graph.render_activity_card(days, theme, TODAY, "summary")
+            root = ET.fromstring(summary)
+            values = [item.text for item in root.findall("s:g/s:text", NS)]
+            self.assertEqual(values, ["6", "365-day contributions", "3", "Protected streak", "3", "Longest streak (365d)"])
+            daily = graph.render_activity_card(days, theme, TODAY, "daily")
+            root = ET.fromstring(daily)
+            points = root.findall("s:circle", NS)
+            self.assertEqual(len(points), 31)
+            self.assertEqual(points[-2].get("fill"), graph.THEMES[theme]["frozen"])
+            self.assertIn("frozen", points[-2].find("s:title", NS).text)
+            self.assertEqual(daily, graph.render_activity_card(days, theme, TODAY, "daily"))
+            for svg in (summary, daily):
+                for secret in ("activity.jsonl", "ledger-token", "streak-keeper", "<script"):
+                    self.assertNotIn(secret, svg)
+
+
 if __name__ == "__main__":
     unittest.main()
