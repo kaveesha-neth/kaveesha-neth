@@ -294,23 +294,48 @@ def render_activity_card(days, theme_name, today, kind):
     theme = THEMES[theme_name]
     stats = metrics(days, today)
     text, muted, accent = theme["text"], theme["muted"], theme["peak"]
-    height = 150 if kind == "summary" else 260
+    height = 164 if kind == "summary" else 260
     body = []
     if kind == "summary":
         longest = running = 0
+        best_start = best_end = run_start = None
         for day in days:
-            running = running + 1 if day.total > 0 else 0
-            longest = max(longest, running)
+            if day.total > 0:
+                if running == 0:
+                    run_start = day.date
+                running += 1
+                if running > longest:
+                    longest, best_start, best_end = running, run_start, day.date
+            else:
+                running = 0
+        streak = stats["protected_streak"]
+        lookup = {d.date: d for d in days}
+        end_date = today if lookup.get(today) and lookup[today].total else today - timedelta(days=1)
+        start_date = end_date - timedelta(days=streak-1) if streak else None
+
+        def date_range(first, last):
+            return f"{first:%b %d, %Y} – {last:%b %d, %Y}" if first and last else "No active streak"
+
         values = [
             ("365-day contributions", sum(d.total for d in days)),
-            ("Protected streak", stats["protected_streak"]),
+            ("Protected streak", streak),
             ("Longest streak (365d)", longest),
         ]
+        border = theme["border"]
+        dates = [date_range(days[0].date, days[-1].date) if days else "No data",
+                 date_range(start_date, end_date), date_range(best_start, best_end)]
         for i, (label, value) in enumerate(values):
             x = 130 + i * 260
             display = "365+" if i and value == 365 else str(value)
-            body.append(f'<g text-anchor="middle"><text x="{x}" y="66" font-size="36" font-weight="600" style="fill:{accent if i == 1 else text}">{display}</text><text x="{x}" y="92" font-size="13" fill="{muted}">{label}</text></g>')
-        body.append(f'<text x="390" y="130" text-anchor="middle" font-size="11" fill="{muted}">UTC · includes recorded automated freezes · rolling 365 days</text>')
+            if i == 1:
+                body.append(f'<circle cx="{x}" cy="53" r="39" fill="none" stroke="{accent}" stroke-width="4" stroke-linecap="round" stroke-dasharray="220 25" transform="rotate(-72 {x} 53)"/>')
+                body.append(f'<path d="M390 3 C395 10 401 13 400 20 C399 26 394 29 390 29 C383 29 378 24 380 17 C381 13 385 9 386 5 C386 10 389 12 390 13 C393 9 392 5 390 3Z" fill="{accent}"/>')
+            else:
+                divider = 260 if i == 0 else 520
+                body.append(f'<line x1="{divider}" y1="24" x2="{divider}" y2="130" stroke="{border}" stroke-width="1"/>')
+            body.append(f'<g text-anchor="middle"><text x="{x}" y="66" font-size="{30 if i == 1 else 34}" font-weight="600" style="fill:{accent if i == 1 else text}">{display}</text><text x="{x}" y="108" font-size="16" font-weight="500" fill="{accent if i == 1 else muted}">{label}</text></g>')
+            body.append(f'<text x="{x}" y="132" text-anchor="middle" font-size="12" fill="{muted}">{escape(dates[i])}</text>')
+        body.append(f'<text x="390" y="153" text-anchor="middle" font-size="10" fill="{muted}">UTC · includes recorded automated freezes · rolling 365 days</text>')
     else:
         recent = days[-31:]
         maximum = max(1, max(d.total for d in recent))
@@ -330,7 +355,8 @@ def render_activity_card(days, theme_name, today, kind):
                 body.append(f'<text x="{x}" y="224" text-anchor="middle" font-size="10" fill="{muted}">{day.date.strftime("%b %d")}</text>')
         body.append(f'<text x="390" y="250" text-anchor="middle" font-size="11" fill="{muted}">31-day activity · blue = freeze-only day · UTC</text>')
     title = "Contribution streaks" if kind == "summary" else "Daily contributions"
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{height}" viewBox="0 0 780 {height}" role="img" aria-label="{title}"><style>text{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}}</style><text x="390" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="{text}">{title}</text>{"".join(body)}</svg>\n'
+    heading = f'<text x="390" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="{text}">{title}</text>' if kind != "summary" else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{height}" viewBox="0 0 780 {height}" role="img" aria-label="{title}"><style>text{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}}</style>{heading}{"".join(body)}</svg>\n'
 
 
 def write_outputs(outputs, assets=ASSETS):
