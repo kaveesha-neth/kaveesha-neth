@@ -58,15 +58,15 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=kaveesha-neth&amp;timezone=Asia%2FColombo&amp;hide_border=true&amp;background=00000000&amp;ring=72E8D4&amp;fire=72E8D4&amp;currStreakLabel=72E8D4&amp;currStreakNum=DCE4ED&amp;sideNums=DCE4ED&amp;sideLabels=8B949E&amp;dates=566D75&amp;stroke=242C35&amp;card_width=680">
-    <img src="https://streak-stats.demolab.com/?user=kaveesha-neth&amp;timezone=Asia%2FColombo&amp;hide_border=true&amp;background=00000000&amp;ring=087F73&amp;fire=087F73&amp;currStreakLabel=087F73&amp;currStreakNum=1B2530&amp;sideNums=1B2530&amp;sideLabels=57606A&amp;dates=8394A0&amp;stroke=D3DBE4&amp;card_width=680" width="680" alt="Total contributions, current streak and longest streak">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-streak-dark.svg">
+    <img src="assets/contribution-streak-light.svg" width="680" alt="365-day contributions, protected streak and longest streak within the last 365 days">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=kaveesha-neth&amp;bg_color=00000000&amp;color=8B949E&amp;line=BAC8DA&amp;point=72E8D4&amp;area=true&amp;area_color=566D75&amp;hide_border=true&amp;hide_title=true&amp;days=31&amp;height=260&amp;radius=6">
-    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=kaveesha-neth&amp;bg_color=00000000&amp;color=57606A&amp;line=5A6B80&amp;point=087F73&amp;area=true&amp;area_color=8394A0&amp;hide_border=true&amp;hide_title=true&amp;days=31&amp;height=260&amp;radius=6" width="680" alt="Daily contributions over the last 31 days">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-daily-dark.svg">
+    <img src="assets/contribution-daily-light.svg" width="680" alt="Daily contributions over the last 31 UTC days, including blue freeze-only days">
   </picture>
 </p>
 
@@ -92,7 +92,7 @@
 </p>
 
 <p align="center">
-  <sub>Teal · organic contributions &nbsp;·&nbsp; Blue · streak freezes</sub>
+  <sub>Teal · estimated organic contributions &nbsp;·&nbsp; Blue · automated freezes (including retrospective freezes, not historical development)</sub>
 </p>
 
 <p align="center">
@@ -102,4 +102,4 @@
   </picture>
 </p>
 
-<!-- Data: github-readme-streak-stats · github-readme-activity-graph · github-profile-summary-cards -->
+<!-- Contribution cards: shared hourly GitHub calendar + freeze ledger snapshot, UTC. Summary/language cards: github-profile-summary-cards (independent public data/cache). -->
