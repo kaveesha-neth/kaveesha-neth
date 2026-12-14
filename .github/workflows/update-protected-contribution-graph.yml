@@ -3,10 +3,7 @@ name: Update Contribution Continuity
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 0 * * *'
-    - cron: '41 6 * * *'
-    - cron: '19 12 * * *'
-    - cron: '47 18 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths:
