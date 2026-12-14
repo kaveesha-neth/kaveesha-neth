@@ -288,6 +288,51 @@ def render_svg(days, theme_name, today):
         "Rolling 365-day UTC calendar. Teal: estimated organic activity. Blue: recorded fallback with nonzero GitHub activity. Grey: unconfirmed fallback. Subtracting one per ledger date assumes the commit is eligible and indexed; individual commits are not verified. Streaks are bounded by this window; inactive today has grace. Freeze days count freeze-only days. Consistency is organic days divided by active days.", definitions)
 
 
+
+def render_activity_card(days, theme_name, today, kind):
+    """Render summary and 31-day activity from the same verified snapshot."""
+    theme = THEMES[theme_name]
+    stats = metrics(days, today)
+    text, muted, accent = theme["text"], theme["muted"], theme["peak"]
+    height = 150 if kind == "summary" else 260
+    body = []
+    if kind == "summary":
+        longest = running = 0
+        for day in days:
+            running = running + 1 if day.total > 0 else 0
+            longest = max(longest, running)
+        values = [
+            ("365-day contributions", sum(d.total for d in days)),
+            ("Protected streak", stats["protected_streak"]),
+            ("Longest streak (365d)", longest),
+        ]
+        for i, (label, value) in enumerate(values):
+            x = 130 + i * 260
+            display = "365+" if i and value == 365 else str(value)
+            body.append(f'<g text-anchor="middle"><text x="{x}" y="66" font-size="36" font-weight="600" style="fill:{accent if i == 1 else text}">{display}</text><text x="{x}" y="92" font-size="13" fill="{muted}">{label}</text></g>')
+        body.append(f'<text x="390" y="130" text-anchor="middle" font-size="11" fill="{muted}">UTC · includes recorded automated freezes · rolling 365 days</text>')
+    else:
+        recent = days[-31:]
+        maximum = max(1, max(d.total for d in recent))
+        x0, y0, w, h = 48, 204, 702, 150
+        def point(i, count):
+            return x0 + i * w / 30, y0 - count * h / maximum
+        coords = [point(i, d.total) for i, d in enumerate(recent)]
+        line = " ".join(f"{x:.2f},{y:.2f}" for x, y in coords)
+        for tick in range(4):
+            y = y0 - h * tick / 3
+            body.append(f'<line x1="{x0}" x2="{x0+w}" y1="{y}" y2="{y}" stroke="{theme["border"]}" stroke-width=".7"/><text x="39" y="{y+4}" text-anchor="end" font-size="10" fill="{muted}">{maximum*tick/3:.0f}</text>')
+        body.append(f'<polygon points="{x0},{y0} {line} {x0+w},{y0}" fill="{accent}" opacity=".08"/><polyline points="{line}" fill="none" stroke="{accent}" stroke-width="1.6" stroke-linejoin="round"/>')
+        for i, (day, (x, y)) in enumerate(zip(recent, coords)):
+            color = theme["frozen"] if day.state == "frozen" else theme["pending"] if day.state == "pending" else accent
+            body.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="{color}"><title>{day.date}: {day.total} total; {day.state}</title></circle>')
+            if i % 5 == 0:
+                body.append(f'<text x="{x}" y="224" text-anchor="middle" font-size="10" fill="{muted}">{day.date.strftime("%b %d")}</text>')
+        body.append(f'<text x="390" y="250" text-anchor="middle" font-size="11" fill="{muted}">31-day activity · blue = freeze-only day · UTC</text>')
+    title = "Contribution streaks" if kind == "summary" else "Daily contributions"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{height}" viewBox="0 0 780 {height}" role="img" aria-label="{title}"><style>text{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}}</style><text x="390" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="{text}">{title}</text>{"".join(body)}</svg>\n'
+
+
 def write_outputs(outputs, assets=ASSETS):
     assets.mkdir(parents=True, exist_ok=True)
     staged = []
@@ -295,7 +340,7 @@ def write_outputs(outputs, assets=ASSETS):
         # Finish all data retrieval and rendering before touching published files.
         for theme, svg in outputs.items():
             with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=assets, delete=False) as handle:
-                staged.append((Path(handle.name), assets / f"protected-contribution-graph-{theme}.svg"))
+                staged.append((Path(handle.name), assets / (f"protected-contribution-graph-{theme}.svg" if theme in THEMES else f"{theme}.svg")))
                 handle.write(svg)
         for temporary, target in staged:
             temporary.replace(target)
@@ -309,8 +354,12 @@ def main():
     counts = fetch_contributions(os.getenv("CONTRIBUTION_TOKEN"), now)
     fallback_dates = fetch_fallback_dates(os.getenv("STREAK_LEDGER_TOKEN"))
     days = merge_calendar(counts, fallback_dates)
-    write_outputs({theme: render_svg(days, theme, now.date()) for theme in THEMES})
-    print("Generated both contribution calendar themes")
+    outputs = {theme: render_svg(days, theme, now.date()) for theme in THEMES}
+    for theme in THEMES:
+        outputs[f"contribution-streak-{theme}"] = render_activity_card(days, theme, now.date(), "summary")
+        outputs[f"contribution-daily-{theme}"] = render_activity_card(days, theme, now.date(), "daily")
+    write_outputs(outputs)
+    print("Generated all six contribution graphics from one snapshot")
 
 
 if __name__ == "__main__":
