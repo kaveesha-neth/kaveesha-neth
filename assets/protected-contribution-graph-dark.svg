@@ -393,7 +393,7 @@
 <g class="cell" style="--delay:1.377s"><rect x="740.5" y="138.0" width="10.5" height="10.5" rx="2" fill="#72E8D4"><title>2026-12-12 · 20 total · 20 estimated organic · peak</title></rect></g>
 <g class="cell" style="--delay:1.404s"><rect x="754.0" y="57.0" width="10.5" height="10.5" rx="2" fill="#58A6FF"><title>2026-12-13 · 1 total · 0 estimated organic · frozen</title></rect></g>
 <rect class="freeze-pulse" x="754.0" y="57.0" width="10.5" height="10.5" rx="2" fill="none" stroke="#8CCAFF" stroke-width=".8" opacity=".3"/>
-<g class="cell" style="--delay:1.404s"><rect x="754.0" y="70.5" width="10.5" height="10.5" rx="2" fill="#4DB6A6"><title>2026-12-14 · 5 total · 5 estimated organic · high</title></rect></g>
+<g class="cell" style="--delay:1.404s"><rect x="754.0" y="70.5" width="10.5" height="10.5" rx="2" fill="#4DB6A6"><title>2026-12-14 · 6 total · 6 estimated organic · high</title></rect></g>
 <text x="10" y="78.5" class="muted" font-size="10">Mon</text>
 <text x="10" y="105.5" class="muted" font-size="10">Wed</text>
 <text x="10" y="132.5" class="muted" font-size="10">Fri</text>
