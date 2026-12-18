@@ -16,9 +16,8 @@
 @media (prefers-reduced-motion:reduce){.cell{animation:none;opacity:1}.freeze-pulse{animation:none;opacity:.35}.sweep{animation:none;display:none}}
 </style></defs>
 <text x="390" y="22" text-anchor="middle" font-size="15" font-weight="600">Contribution continuity</text>
-<g class="cell" style="--delay:0.000s"><rect x="52.0" y="111.0" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2025-12-18 · 0 total · 0 estimated organic · empty</title></rect></g>
-<text x="52.0" y="47" class="muted" font-size="10">Dec</text>
 <g class="cell" style="--delay:0.000s"><rect x="52.0" y="124.5" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2025-12-19 · 0 total · 0 estimated organic · empty</title></rect></g>
+<text x="52.0" y="47" class="muted" font-size="10">Dec</text>
 <g class="cell" style="--delay:0.000s"><rect x="52.0" y="138.0" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2025-12-20 · 0 total · 0 estimated organic · empty</title></rect></g>
 <g class="cell" style="--delay:0.027s"><rect x="65.5" y="57.0" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2025-12-21 · 0 total · 0 estimated organic · empty</title></rect></g>
 <g class="cell" style="--delay:0.027s"><rect x="65.5" y="70.5" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2025-12-22 · 0 total · 0 estimated organic · empty</title></rect></g>
@@ -399,6 +398,7 @@
 <g class="cell" style="--delay:1.404s"><rect x="754.0" y="84.0" width="10.5" height="10.5" rx="2" fill="#72E8D4"><title>2026-12-15 · 24 total · 24 estimated organic · peak</title></rect></g>
 <g class="cell" style="--delay:1.404s"><rect x="754.0" y="97.5" width="10.5" height="10.5" rx="2" fill="#21433F"><title>2026-12-16 · 2 total · 1 estimated organic · low</title></rect></g>
 <g class="cell" style="--delay:1.404s"><rect x="754.0" y="111.0" width="10.5" height="10.5" rx="2" fill="#21433F"><title>2026-12-17 · 2 total · 1 estimated organic · low</title></rect></g>
+<g class="cell" style="--delay:1.404s"><rect x="754.0" y="124.5" width="10.5" height="10.5" rx="2" fill="#161B22"><title>2026-12-18 · 0 total · 0 estimated organic · empty</title></rect></g>
 <text x="10" y="78.5" class="muted" font-size="10">Mon</text>
 <text x="10" y="105.5" class="muted" font-size="10">Wed</text>
 <text x="10" y="132.5" class="muted" font-size="10">Fri</text>
